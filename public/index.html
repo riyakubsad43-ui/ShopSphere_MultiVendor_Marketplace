@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere — Multi-Vendor Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>🛍️</span><div><strong>ShopSphere</strong><small>Multi-Vendor Marketplace</small></div></a>
+    <div class="search"><input id="search" placeholder="Search products, brands and more..." /><select id="category"><option>All</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Books</option></select><button onclick="loadProducts()">⌕</button></div>
+    <nav><button onclick="showAuth('login')">Login</button><button class="primary" onclick="showAuth('register')">Join</button><button class="cartBtn" onclick="openCart()">Cart <b id="cartCount">0</b></button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">BIG SUMMER SALE</span>
+        <h1>Everything you need.<br><em>Every seller.</em> One marketplace.</h1>
+        <p>Discover products from independent sellers and growing brands in one beautiful shopping experience.</p>
+        <button class="primary large" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+      </div>
+      <div class="hero-art">🎧<span>⌚</span>📷<small>UP TO<br><b>50% OFF</b></small></div>
+    </section>
+
+    <section class="stats">
+      <div><b>1,000+</b><span>Vendors</span></div><div><b>10,000+</b><span>Products</span></div>
+      <div><b>50,000+</b><span>Orders</span></div><div><b>99%</b><span>Satisfaction</span></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="sectionHead"><div><span class="eyebrow">DISCOVER</span><h2>Featured Products</h2></div><button onclick="loadProducts()">View all →</button></div>
+      <div id="productsGrid" class="grid"></div>
+    </section>
+
+    <section class="sellerBanner">
+      <div><span class="eyebrow">FOR BUSINESS OWNERS</span><h2>Turn your products into a business.</h2><p>Create your own store, manage inventory and reach more customers.</p></div>
+      <button class="primary" onclick="showAuth('register','seller')">Become a Seller →</button>
+    </section>
+
+    <section class="section">
+      <div class="sectionHead"><div><span class="eyebrow">MARKETPLACE</span><h2>How it works</h2></div></div>
+      <div class="steps">
+        <article><b>01</b><h3>Discover</h3><p>Search products and compare independent sellers.</p></article>
+        <article><b>02</b><h3>Order</h3><p>Add products to your cart and checkout securely.</p></article>
+        <article><b>03</b><h3>Track</h3><p>Follow your order from confirmation to delivery.</p></article>
+        <article><b>04</b><h3>Sell</h3><p>Vendors manage products, stock and orders from their dashboard.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>ShopSphere</strong><span>Built as a full-stack multi-vendor marketplace project.</span></footer>
+
+  <div id="modal" class="modal hidden"><div class="modalCard"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+  <div id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
